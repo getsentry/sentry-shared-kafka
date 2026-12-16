@@ -1,1 +1,1 @@
-devservices==1.6.0
+devservices==1.6.1
