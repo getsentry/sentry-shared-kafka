@@ -33,8 +33,12 @@ jobs:
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
         name: Checkout repository
-      - uses: getsentry/action-validate-devservices-config@02a078d1280293e6598cabfbd318a01609c12c83
+      - name: Get devservices version
+        id: devservices
+        run: sed -n 's/^devservices==/version=/p' requirements-dev.txt >> "$GITHUB_OUTPUT"
+      - uses: getsentry/action-validate-devservices-config@07ad0b95dde5107e73fabc11730bed86312de826
         name: Validate devservices config
         with:
-          requirements-file-path: requirements-dev.txt
+          devservices-version: ${{ steps.devservices.outputs.version }}
+          python-version: '3.13'
 
